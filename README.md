@@ -79,6 +79,10 @@ See [docs/building.md](docs/building.md).
 
 Eary Chow also has a [Resolve version of Blender's AgX](https://github.com/EaryChow/Blender-AgX-Resolve) with controls for the picture formation itself. This project is separate and shares no code with it.
 
+## Support
+
+This project is free. If it saved your day, you can [buy me a coffee](https://buymeacoffee.com/burakyak). ☕
+
 ## License
 
 [GPL-3.0-or-later](LICENSE), as the color data comes from Blender, which is distributed under the GNU GPL. Maintained by Recep Burak Yak.
