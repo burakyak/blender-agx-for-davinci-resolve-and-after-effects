@@ -1,0 +1,26 @@
+DEFINE_ACES_PARAM(IS_PARAMETRIC_ACES_TRANSFORM: 0)
+
+// Blender AgX Log @VERSION@
+// ACES input transform: EXR files that Blender saved as "AgX Log" to ACES (AP0, linear).
+// Maintainer: Recep Burak Yak
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Generated from the color config of Blender @BLENDER@.
+
+#define LOG_MIN -12.47393f
+#define LOG_RANGE 24.9999988117f
+
+__DEVICE__ float log_decode(float x)
+{
+    return _powf(2.0f, x * LOG_RANGE + LOG_MIN);
+}
+
+__DEVICE__ float3 to_ap0(float3 v)
+{
+@AGX_TO_AP0@
+}
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B)
+{
+    return to_ap0(make_float3(log_decode(p_R), log_decode(p_G), log_decode(p_B)));
+}

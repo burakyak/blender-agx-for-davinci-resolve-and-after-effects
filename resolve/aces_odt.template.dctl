@@ -1,0 +1,28 @@
+DEFINE_ACES_PARAM(IS_PARAMETRIC_ACES_TRANSFORM: 0)
+
+// Blender AgX @OUTPUT@ @VERSION@
+// ACES output transform: ACES (AP0, linear) to Blender's AgX picture.
+// Maintainer: Recep Burak Yak
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Generated from the color config of Blender @BLENDER@. The table at the end is
+// Blender's own AgX_Base_sRGB.cube (AgX by Troy Sobotka, Blender version by
+// Eary Chow).
+
+#define LOG_MIN -12.47393f
+#define LOG_RANGE 24.9999988117f
+#define CUBE_LAST 56.0f
+
+__DEVICE__ float3 to_egamut(float3 v)
+{
+@AP0_TO_EGAMUT@
+}
+
+@FUNCTIONS@
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B)
+{
+    float3 c = to_egamut(make_float3(p_R, p_G, p_B));
+    int gamma24 = @GAMMA24@;
+
+@DISPLAY@
+@CUBE_LUT@

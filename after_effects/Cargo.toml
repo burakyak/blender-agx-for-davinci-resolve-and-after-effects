@@ -1,0 +1,18 @@
+[package]
+name = "agx_log_to_display"
+version = "1.1.1"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+after-effects = "0.4"
+
+[build-dependencies]
+pipl = "0.1"
+
+[profile.release]
+lto = true
+codegen-units = 1

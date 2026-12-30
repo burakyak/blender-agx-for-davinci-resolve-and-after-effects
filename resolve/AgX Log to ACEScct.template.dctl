@@ -1,0 +1,36 @@
+// AgX Log to ACEScct @VERSION@
+// Turns EXR files that Blender saved as "AgX Log" into ACEScct for grading.
+// Goes on the first node. This is only a change of color space, the picture
+// gets its AgX look from "ACEScct to AgX Display" on the last node.
+// Maintainer: Recep Burak Yak
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Generated from the color config of Blender @BLENDER@.
+//
+// For projects with the color science "DaVinci YRGB", with ACEScct between the
+// first and the last node. An ACES project converts by itself around the nodes:
+// use the files in "ACES Transforms" there.
+
+#define LOG_MIN -12.47393f
+#define LOG_RANGE 24.9999988117f
+
+__DEVICE__ float log_decode(float x)
+{
+    return _powf(2.0f, x * LOG_RANGE + LOG_MIN);
+}
+
+__DEVICE__ float acescct_encode(float x)
+{
+    return x <= 0.0078125f ? 10.5402377416545f * x + 0.0729055341958355f : (_log2f(x) + 9.72f) / 17.52f;
+}
+
+__DEVICE__ float3 to_ap1(float3 v)
+{
+@AGX_TO_AP1@
+}
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y, float p_R, float p_G, float p_B)
+{
+    float3 c = to_ap1(make_float3(log_decode(p_R), log_decode(p_G), log_decode(p_B)));
+    return make_float3(acescct_encode(c.x), acescct_encode(c.y), acescct_encode(c.z));
+}

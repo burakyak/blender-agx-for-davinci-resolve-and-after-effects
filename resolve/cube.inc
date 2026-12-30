@@ -1,0 +1,5 @@
+DEFINE_CUBE_LUT(AgXBase)
+{
+LUT_3D_SIZE 57
+@CUBE@
+}
